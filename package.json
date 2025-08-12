@@ -1,0 +1,37 @@
+{
+  "name": "connect4-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@8.15.0",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter ./client... --filter ./server... dev",
+    "dev:alt": "pnpm --filter ./server... dev & pnpm --filter ./client... dev",
+    "install:all": "pnpm install --filter ./client... --filter ./server...",
+    "build": "pnpm --filter server build && pnpm --filter client build",
+    "generate": "pnpm --filter client generate",
+    "preview": "pnpm --filter client preview",
+    "test": "vitest run",
+    "lint": "eslint . --ext .ts,.vue",
+    "format": "prettier --write .",
+    "e2e": "playwright test",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.9",
+    "@typescript-eslint/eslint-plugin": "^8.0.1",
+    "@typescript-eslint/parser": "^8.0.1",
+    "eslint": "^9.8.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-vue": "^9.27.0",
+    "husky": "^9.0.11",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4",
+    "vitest": "^1.6.0",
+    "@vitest/coverage-v8": "^1.6.0",
+    "playwright": "^1.46.0"
+  }
+}
